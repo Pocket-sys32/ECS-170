@@ -14,7 +14,7 @@ from sklearn.model_selection import train_test_split
 from local_code.base_class.method import method
 
 
-class Method_RNN(method, nn.Module):
+class Method_GRU(method, nn.Module):
     def __init__(
         self,
         mName=None,
@@ -39,7 +39,7 @@ class Method_RNN(method, nn.Module):
         self.embedding = nn.Embedding(
             vocab_size, embedding_dim, padding_idx=0
         )
-        self.rnn = nn.RNN(
+        self.rnn = nn.GRU(
             input_size=embedding_dim,
             hidden_size=hidden_size,
             num_layers=1,

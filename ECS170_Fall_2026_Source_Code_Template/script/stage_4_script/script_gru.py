@@ -7,7 +7,7 @@ Concrete MethodRNN class for a specific learning of text
 
 from pathlib import Path
 from local_code.stage_4_code.Dataset_Loader import Dataset_Loader
-from local_code.stage_4_code.Method_RNN import Method_RNN
+from local_code.stage_4_code.Method_GRU import Method_GRU
 from local_code.stage_4_code.Setting_PreSplit import Setting_PreSplit
 from local_code.stage_4_code.Evaluate_Metrics import Evaluate_Metrics
 from local_code.stage_1_code.Result_Saver import Result_Saver
@@ -28,8 +28,8 @@ def main():
         / "stage_4_data" / "text_classification"
     )
 
-    method_obj = Method_RNN(
-        "RNN",
+    method_obj = Method_GRU(
+        "GRU",
         "Movie review classifier",
         vocab_size=30000,
         embedding_dim=50,
@@ -37,7 +37,7 @@ def main():
         max_epoch=5,
         learning_rate=1e-3,
         batch_size=64,
-        learning_curve_path=str(result_folder / "rnn_learning_curve.png"),
+        learning_curve_path=str(result_folder / "gru_learning_curve.png"),
     )
 
     method_obj.glove_path = (
@@ -46,7 +46,7 @@ def main():
 
     result_obj = Result_Saver("RNN results", "")
     result_obj.result_destination_folder_path = str(result_folder) + "/"
-    result_obj.result_destination_file_name = "rnn_predictions"
+    result_obj.result_destination_file_name = "gru_predictions"
 
     evaluate_obj = Evaluate_Metrics("Classification metrics", "")
 

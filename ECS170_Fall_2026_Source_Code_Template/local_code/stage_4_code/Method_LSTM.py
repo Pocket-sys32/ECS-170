@@ -14,7 +14,7 @@ from sklearn.model_selection import train_test_split
 from local_code.base_class.method import method
 
 
-class Method_RNN(method, nn.Module):
+class Method_LSTM(method, nn.Module):
     def __init__(
         self,
         mName=None,
@@ -26,11 +26,17 @@ class Method_RNN(method, nn.Module):
         learning_rate=1e-3,
         batch_size=64,
         learning_curve_path=None,
+        num_layers=1,
+        mean_max_pooling=False,
+        select_best_epoch=False,
+        interlayer_dropout=0.0,
+        weight_decay=0.0,
     ):
         method.__init__(self, mName, mDescription)
         nn.Module.__init__(self)
 
         self.max_epoch = max_epoch
+        self.weight_decay = weight_decay
         self.learning_rate = learning_rate
         self.batch_size = batch_size
         self.learning_curve_path = learning_curve_path
@@ -39,14 +45,19 @@ class Method_RNN(method, nn.Module):
         self.embedding = nn.Embedding(
             vocab_size, embedding_dim, padding_idx=0
         )
-        self.rnn = nn.RNN(
+        self.rnn = nn.LSTM(
             input_size=embedding_dim,
             hidden_size=hidden_size,
-            num_layers=1,
+            num_layers=num_layers,
             batch_first=True,
+            bidirectional=True,
+            dropout=interlayer_dropout,
         )
         self.dropout = nn.Dropout(0.3)
-        self.classifier = nn.Linear(hidden_size, 2)
+        self.mean_max_pooling = mean_max_pooling
+        self.select_best_epoch = select_best_epoch
+        pooled_size = 4 * hidden_size if mean_max_pooling else 2 * hidden_size
+        self.classifier = nn.Linear(pooled_size, 2)
         self.to(self.device)
 
         self.history = {
@@ -69,7 +80,7 @@ class Method_RNN(method, nn.Module):
         )
         packed_output, _ = self.rnn(packed)
 
-        # Shape: (batch_size, sequence_length, hidden_size).
+        # Shape: (batch_size, sequence_length, 2 * hidden_size).
         output, _ = pad_packed_sequence(
             packed_output,
             batch_first=True,
@@ -80,6 +91,10 @@ class Method_RNN(method, nn.Module):
         summed = (output * mask.unsqueeze(-1)).sum(dim=1)
         pooled = summed / lengths.unsqueeze(-1)
 
+        if self.mean_max_pooling:
+            max_pooled = output.masked_fill(~mask.unsqueeze(-1), float("-inf")).amax(dim=1)
+            max_pooled = max_pooled.masked_fill(~mask.any(dim=1, keepdim=True), 0.0)
+            pooled = torch.cat((pooled, max_pooled), dim=1)
         return self.classifier(self.dropout(pooled))
 
     def _evaluate(self, loader, loss_function):
@@ -122,7 +137,7 @@ class Method_RNN(method, nn.Module):
         print(f"GloVe matched {matched:,} of {len(word_to_id) - 2:,} vocabulary words.")
 
 
-    def run(self):
+    def run(self, validation_only=False):
         glove_path = getattr(self, "glove_path", None)
         if glove_path is not None:
             self._load_glove(glove_path)
@@ -160,10 +175,13 @@ class Method_RNN(method, nn.Module):
         test_loader = DataLoader(test_set, batch_size=self.batch_size)
 
         loss_function = nn.CrossEntropyLoss()
-        optimizer = torch.optim.Adam(
-            self.parameters(), lr=self.learning_rate
+        optimizer = torch.optim.AdamW(
+            self.parameters(), lr=self.learning_rate, weight_decay=self.weight_decay
         )
 
+        best_score = (float("-inf"), float("-inf"))
+        best_weights = None
+        selected_epoch = self.max_epoch
         for epoch in range(self.max_epoch):
             self.train()
             total_loss = 0.0
@@ -188,6 +206,14 @@ class Method_RNN(method, nn.Module):
             self.history["train_loss"].append(total_loss / total)
             self.history["validation_loss"].append(validation_loss)
             self.history["validation_accuracy"].append(validation_accuracy)
+            score = (validation_accuracy, -validation_loss)
+            if self.select_best_epoch and score > best_score:
+                best_score = score
+                selected_epoch = epoch + 1
+                best_weights = {
+                    name: value.detach().cpu().clone()
+                    for name, value in self.state_dict().items()
+                }
 
             print(
                 f"Epoch {epoch + 1}/{self.max_epoch}: "
@@ -196,6 +222,11 @@ class Method_RNN(method, nn.Module):
                 f"val_accuracy={validation_accuracy:.4f}"
             )
 
+        if best_weights is not None:
+            self.load_state_dict(best_weights)
+            print(f"Restored epoch {selected_epoch} based on validation accuracy.", flush=True)
+        if validation_only:
+            return {"history": self.history, "selected_epoch": selected_epoch}
         test_loss, test_accuracy = self._evaluate(test_loader, loss_function)
         print(f"Test accuracy: {test_accuracy:.4f}")
 
@@ -228,6 +259,7 @@ class Method_RNN(method, nn.Module):
             "pred_y": np.asarray(predictions),
             "true_y": test_y,
             "history": self.history,
+            "selected_epoch": selected_epoch,
             "test_loss": test_loss,
             "test_accuracy": test_accuracy,
         }
