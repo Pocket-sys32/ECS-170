@@ -1,0 +1,43 @@
+{
+  "config": {
+    "dataset": "pubmed",
+    "hidden_size": 16,
+    "epochs": 200,
+    "learning_rate": 0.01,
+    "dropout": 0.5,
+    "weight_decay": 0.0005,
+    "patience": 10,
+    "validation_size": 500,
+    "seed": 5,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "split_seed": 5,
+    "device": "cuda",
+    "threads": 2,
+    "check_data": false,
+    "validation_only": false,
+    "data_dir": null,
+    "output_dir": null
+  },
+  "metrics": {
+    "validation_accuracy": 0.7440000176429749,
+    "accuracy": 0.8033333333333333,
+    "precision_weighted": 0.813052016476674,
+    "recall_weighted": 0.8033333333333333,
+    "f1_weighted": 0.7996557837505069
+  },
+  "selected_epoch": 110,
+  "stopped_epoch": 120,
+  "validation_loss": 0.7830064296722412,
+  "validation_accuracy": 0.7440000176429749
+}

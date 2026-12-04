@@ -1,0 +1,43 @@
+{
+  "config": {
+    "dataset": "cora",
+    "hidden_size": 16,
+    "epochs": 200,
+    "learning_rate": 0.01,
+    "dropout": 0.5,
+    "weight_decay": 0.0005,
+    "patience": 10,
+    "validation_size": 500,
+    "seed": 9,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "split_seed": 9,
+    "device": "cuda",
+    "threads": 2,
+    "check_data": false,
+    "validation_only": false,
+    "data_dir": null,
+    "output_dir": null
+  },
+  "metrics": {
+    "validation_accuracy": 0.800000011920929,
+    "accuracy": 0.8352380952380952,
+    "precision_weighted": 0.836744148340888,
+    "recall_weighted": 0.8352380952380952,
+    "f1_weighted": 0.8344866601162035
+  },
+  "selected_epoch": 199,
+  "stopped_epoch": 200,
+  "validation_loss": 1.0283095836639404,
+  "validation_accuracy": 0.800000011920929
+}

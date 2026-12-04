@@ -1,0 +1,43 @@
+{
+  "config": {
+    "dataset": "citeseer",
+    "hidden_size": 16,
+    "epochs": 200,
+    "learning_rate": 0.01,
+    "dropout": 0.5,
+    "weight_decay": 0.0005,
+    "patience": 10,
+    "validation_size": 500,
+    "seed": 7,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "split_seed": 7,
+    "device": "cuda",
+    "threads": 2,
+    "check_data": false,
+    "validation_only": false,
+    "data_dir": null,
+    "output_dir": null
+  },
+  "metrics": {
+    "validation_accuracy": 0.7300000190734863,
+    "accuracy": 0.67,
+    "precision_weighted": 0.6695301618637713,
+    "recall_weighted": 0.67,
+    "f1_weighted": 0.6633869283504676
+  },
+  "selected_epoch": 200,
+  "stopped_epoch": 200,
+  "validation_loss": 1.3004440069198608,
+  "validation_accuracy": 0.7300000190734863
+}
