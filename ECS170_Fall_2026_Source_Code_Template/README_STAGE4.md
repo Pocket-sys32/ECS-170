@@ -121,11 +121,32 @@ python -u -m script.stage_4_script.script_generate --model gru --epochs 25 2>&1 
 
 The generation script itself does not save a checkpoint or a learning-curve image.
 
+To make the generation learning curves from the saved log:
+
+```powershell
+python -m script.stage_4_script.plot_generation_log result/stage_4_result/gru_generation.log
+python -m unittest script.stage_4_script.test_generation_log -v
+```
+
+This saves a plot next to the log. It shows training/validation loss, validation next-token accuracy, and the restored epoch. Use the same steps for the RNN and LSTM logs.
+
 ## Comparing the results
 
 The saved classification predictions in the repo reproduce the report's rounded test accuracies: RNN 88.78%, LSTM 87.22%, and GRU 85.78%. Training again can give different scores because the original classification runs did not record fixed training seeds. Generated text can also vary with the sampling seed and runtime.
 
 The committed LSTM currently uses AdamW with zero weight decay, while the report describes Adam. The RNN, GRU, and generation models use Adam. This is a difference between the report and current code, so the instructions here describe the code as it runs.
+
+## Verified commands and grading evidence
+
+All six training entrypoints above were run from an isolated copy of the committed source with the supplied local datasets. The three classifiers completed five epochs, and the RNN, LSTM, and GRU generators each completed 25 epochs. All six exited with code 0 in Python 3.12.14 with PyTorch 2.11.0+cu128 on an RTX 3070. The dependency installation in this environment also passed `python -m pip check`.
+
+The logs and a command summary are included in [result/stage_4_result/verification_20261203](result/stage_4_result/verification_20261203). The generation learning curves in that folder were made from those logs. These are fresh verification runs, separate from the original report's saved classification predictions.
+
+The verification classification accuracies were RNN 88.78%, LSTM 87.48%, and GRU 86.27%. The original saved predictions still give RNN 88.78%, LSTM 87.22%, and GRU 85.78%. Do not replace one set of numbers with the other without identifying which run is being reported.
+
+For the verified GRU generation run, epoch 25 printed 27.17% next-token accuracy; the lower-loss checkpoint restored from epoch 24 had 26.83%. The exact generated sentences did not match every quotation in the submitted report. The logs show the actual continuations for the tested prompts and sampling seeds.
+
+The code, setup instructions, and observed results can be checked with these files. Full credit is still determined by the instructor, including the report's accuracy, experiment coverage, and submission policy. The optimizer description and generation-result differences above should be explained when requesting a regrade.
 
 ## If something fails to start
 

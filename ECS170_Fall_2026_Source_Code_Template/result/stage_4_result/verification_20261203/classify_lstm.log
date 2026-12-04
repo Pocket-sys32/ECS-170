@@ -1,0 +1,16 @@
+Starting 1-layer LSTM training on cuda...
+Loaded 25000 training and 25000 test reviews.
+Vocabulary size: 30000; sequence length: 300.
+GloVe matched 28,133 of 29,998 vocabulary words.
+Epoch 1/5: train_loss=0.4706, val_loss=0.3558, val_accuracy=0.8516
+Epoch 2/5: train_loss=0.2881, val_loss=0.3363, val_accuracy=0.8576
+Epoch 3/5: train_loss=0.2206, val_loss=0.3075, val_accuracy=0.8744
+Epoch 4/5: train_loss=0.1627, val_loss=0.3241, val_accuracy=0.8784
+Epoch 5/5: train_loss=0.1171, val_loss=0.3812, val_accuracy=0.8816
+Test accuracy: 0.8748
+saving results...
+=== Evaluating Performance ===
+Accuracy:  0.8748
+Precision: 0.8754
+Recall:    0.8748
+F1 Score:  0.8747

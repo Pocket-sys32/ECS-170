@@ -1,0 +1,40 @@
+Training LSTM on cuda with 1460 training jokes, 162 validation jokes, and 4423 vocabulary entries.
+Epoch 1/25 train_loss=8.0760 val_loss=7.1079 val_next_word_accuracy=10.03%
+Epoch 2/25 train_loss=6.4789 val_loss=6.4521 val_next_word_accuracy=8.74%
+Epoch 3/25 train_loss=6.1797 val_loss=6.3590 val_next_word_accuracy=10.43%
+Epoch 4/25 train_loss=6.0291 val_loss=6.2503 val_next_word_accuracy=13.16%
+Epoch 5/25 train_loss=5.8894 val_loss=6.1524 val_next_word_accuracy=14.93%
+Epoch 6/25 train_loss=5.7688 val_loss=6.0871 val_next_word_accuracy=16.29%
+Epoch 7/25 train_loss=5.6696 val_loss=6.0296 val_next_word_accuracy=17.73%
+Epoch 8/25 train_loss=5.5772 val_loss=5.9765 val_next_word_accuracy=18.21%
+Epoch 9/25 train_loss=5.4885 val_loss=5.9354 val_next_word_accuracy=19.17%
+Epoch 10/25 train_loss=5.4038 val_loss=5.8931 val_next_word_accuracy=19.76%
+Epoch 11/25 train_loss=5.3217 val_loss=5.8574 val_next_word_accuracy=20.16%
+Epoch 12/25 train_loss=5.2437 val_loss=5.8231 val_next_word_accuracy=21.05%
+Epoch 13/25 train_loss=5.1672 val_loss=5.7975 val_next_word_accuracy=21.67%
+Epoch 14/25 train_loss=5.0912 val_loss=5.7660 val_next_word_accuracy=21.86%
+Epoch 15/25 train_loss=5.0204 val_loss=5.7401 val_next_word_accuracy=22.30%
+Epoch 16/25 train_loss=4.9505 val_loss=5.7188 val_next_word_accuracy=22.67%
+Epoch 17/25 train_loss=4.8823 val_loss=5.7025 val_next_word_accuracy=23.37%
+Epoch 18/25 train_loss=4.8176 val_loss=5.6863 val_next_word_accuracy=23.41%
+Epoch 19/25 train_loss=4.7524 val_loss=5.6606 val_next_word_accuracy=24.14%
+Epoch 20/25 train_loss=4.6915 val_loss=5.6528 val_next_word_accuracy=24.11%
+Epoch 21/25 train_loss=4.6304 val_loss=5.6362 val_next_word_accuracy=24.25%
+Epoch 22/25 train_loss=4.5704 val_loss=5.6307 val_next_word_accuracy=24.25%
+Epoch 23/25 train_loss=4.5120 val_loss=5.6182 val_next_word_accuracy=24.33%
+Epoch 24/25 train_loss=4.4562 val_loss=5.6103 val_next_word_accuracy=24.55%
+Epoch 25/25 train_loss=4.4014 val_loss=5.6010 val_next_word_accuracy=24.59%
+Restored epoch 25 with validation loss 5.6010.
+'what did the' | seed 42 | what did the road say to the other? because he was a pool.
+'what did the' | seed 43 | what did the 0 say to the other? because he was a buccaneer.
+'what did the' | seed 44 | what did the say when you hear about the other? because he was a bar.
+'why did the' | seed 42 | why did the buddhist say to the road? he was a bar.
+'why did the' | seed 43 | why did the chicken say to the other? because he was a little.
+'why did the' | seed 44 | why did the difference between a cow? because it was a buccaneer!
+'i told my' | seed 42 | i told my joke. i was a bar.
+'i told my' | seed 43 | i told my a bar. i was a cow.
+'i told my' | seed 44 | i told my a bar. and a bar.
+
+Prompt:    i'm very keen
+Original:  I'm very keen I could tell he was bald at the drop of a hat.
+Generated: i'm very keen it was a bar.

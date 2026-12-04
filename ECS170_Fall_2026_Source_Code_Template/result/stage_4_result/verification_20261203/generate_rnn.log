@@ -1,0 +1,40 @@
+Training RNN on cuda with 1460 training jokes, 162 validation jokes, and 4423 vocabulary entries.
+Epoch 1/25 train_loss=7.8366 val_loss=6.7128 val_next_word_accuracy=10.14%
+Epoch 2/25 train_loss=6.2902 val_loss=6.2736 val_next_word_accuracy=11.24%
+Epoch 3/25 train_loss=6.0205 val_loss=6.1621 val_next_word_accuracy=12.83%
+Epoch 4/25 train_loss=5.8519 val_loss=6.0722 val_next_word_accuracy=13.93%
+Epoch 5/25 train_loss=5.7117 val_loss=5.9837 val_next_word_accuracy=16.22%
+Epoch 6/25 train_loss=5.5795 val_loss=5.9157 val_next_word_accuracy=16.99%
+Epoch 7/25 train_loss=5.4538 val_loss=5.8473 val_next_word_accuracy=18.06%
+Epoch 8/25 train_loss=5.3301 val_loss=5.7824 val_next_word_accuracy=19.24%
+Epoch 9/25 train_loss=5.2068 val_loss=5.7231 val_next_word_accuracy=20.60%
+Epoch 10/25 train_loss=5.0859 val_loss=5.6647 val_next_word_accuracy=21.23%
+Epoch 11/25 train_loss=4.9691 val_loss=5.6155 val_next_word_accuracy=22.30%
+Epoch 12/25 train_loss=4.8596 val_loss=5.5757 val_next_word_accuracy=22.30%
+Epoch 13/25 train_loss=4.7534 val_loss=5.5504 val_next_word_accuracy=23.07%
+Epoch 14/25 train_loss=4.6515 val_loss=5.5282 val_next_word_accuracy=23.37%
+Epoch 15/25 train_loss=4.5566 val_loss=5.5148 val_next_word_accuracy=23.18%
+Epoch 16/25 train_loss=4.4617 val_loss=5.4976 val_next_word_accuracy=23.81%
+Epoch 17/25 train_loss=4.3705 val_loss=5.4792 val_next_word_accuracy=24.29%
+Epoch 18/25 train_loss=4.2838 val_loss=5.4744 val_next_word_accuracy=24.36%
+Epoch 19/25 train_loss=4.1954 val_loss=5.4577 val_next_word_accuracy=25.06%
+Epoch 20/25 train_loss=4.1136 val_loss=5.4524 val_next_word_accuracy=25.25%
+Epoch 21/25 train_loss=4.0286 val_loss=5.4503 val_next_word_accuracy=25.21%
+Epoch 22/25 train_loss=3.9472 val_loss=5.4517 val_next_word_accuracy=25.43%
+Epoch 23/25 train_loss=3.8678 val_loss=5.4517 val_next_word_accuracy=25.62%
+Epoch 24/25 train_loss=3.7915 val_loss=5.4422 val_next_word_accuracy=25.95%
+Epoch 25/25 train_loss=3.7155 val_loss=5.4524 val_next_word_accuracy=25.80%
+Restored epoch 24 with validation loss 5.4422.
+'what did the' | seed 42 | what did the chicken cross the road? because it was a little joke.
+'what did the' | seed 43 | what did the chicken cross the road? the other day.
+'what did the' | seed 44 | what did the chicken cross the road? because it was a bar.
+'why did the' | seed 42 | why did the chicken cross the road? he was a bar.
+'why did the' | seed 43 | why did the chicken cross the road? because he was a little.
+'why did the' | seed 44 | why did the chicken cross the road? because it was the bar.
+'i told my' | seed 42 | i told my 9 year old. and a lot of them.
+'i told my' | seed 43 | i told my girlfriend in the world.
+'i told my' | seed 44 | i told my 9 year old. the bartender.
+
+Prompt:    i'm very keen
+Original:  I'm very keen I could tell he was bald at the drop of a hat.
+Generated: i'm very keen it was a bar.

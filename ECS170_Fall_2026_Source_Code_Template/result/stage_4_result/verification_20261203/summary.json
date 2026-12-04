@@ -1,0 +1,96 @@
+{
+  "tested_source_commit": "5d6a5c29d937dd60519b2f6b27d1fb74c8c6f395",
+  "source_equivalent_commit": "db6f624774bd8aec1b61928d23f29b0a38f84802",
+  "runtime": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.11.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 3070"
+  },
+  "note": "Fresh verification logs, not the original report runs. Datasets and GloVe were supplied locally.",
+  "runs": {
+    "generate_rnn": {
+      "command": [
+        "python",
+        "-m",
+        "script.stage_4_script.script_generate",
+        "--model",
+        "rnn",
+        "--epochs",
+        "25"
+      ],
+      "exit_code": 0,
+      "seconds": 8.889999999999986,
+      "log": "generate_rnn.log",
+      "restored_epoch": 24,
+      "restored_epoch_accuracy_rounded": 0.2595,
+      "final_epoch_accuracy_rounded": 0.258
+    },
+    "generate_lstm": {
+      "command": [
+        "python",
+        "-m",
+        "script.stage_4_script.script_generate",
+        "--model",
+        "lstm",
+        "--epochs",
+        "25"
+      ],
+      "exit_code": 0,
+      "seconds": 8.797000000000025,
+      "log": "generate_lstm.log",
+      "restored_epoch": 25,
+      "restored_epoch_accuracy_rounded": 0.2459,
+      "final_epoch_accuracy_rounded": 0.2459
+    },
+    "generate_gru": {
+      "command": [
+        "python",
+        "-m",
+        "script.stage_4_script.script_generate",
+        "--model",
+        "gru",
+        "--epochs",
+        "25"
+      ],
+      "exit_code": 0,
+      "seconds": 9.140999999999963,
+      "log": "generate_gru.log",
+      "restored_epoch": 24,
+      "restored_epoch_accuracy_rounded": 0.2683,
+      "final_epoch_accuracy_rounded": 0.2717
+    },
+    "classify_gru": {
+      "command": [
+        "python",
+        "-m",
+        "script.stage_4_script.script_gru"
+      ],
+      "exit_code": 0,
+      "seconds": 156.71899999999994,
+      "log": "classify_gru.log",
+      "test_accuracy": 0.8627
+    },
+    "classify_lstm": {
+      "command": [
+        "python",
+        "-m",
+        "script.stage_4_script.script_lstm"
+      ],
+      "exit_code": 0,
+      "seconds": 224.96900000000005,
+      "log": "classify_lstm.log",
+      "test_accuracy": 0.8748
+    },
+    "classify_rnn": {
+      "command": [
+        "python",
+        "-m",
+        "script.stage_4_script.script_rnn"
+      ],
+      "exit_code": 0,
+      "seconds": 462.6400000000001,
+      "log": "classify_rnn.log",
+      "test_accuracy": 0.8878
+    }
+  }
+}

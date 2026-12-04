@@ -1,0 +1,40 @@
+Training GRU on cuda with 1460 training jokes, 162 validation jokes, and 4423 vocabulary entries.
+Epoch 1/25 train_loss=8.0518 val_loss=7.0785 val_next_word_accuracy=11.68%
+Epoch 2/25 train_loss=6.4154 val_loss=6.3103 val_next_word_accuracy=10.36%
+Epoch 3/25 train_loss=6.0691 val_loss=6.2106 val_next_word_accuracy=13.16%
+Epoch 4/25 train_loss=5.8967 val_loss=6.1264 val_next_word_accuracy=15.92%
+Epoch 5/25 train_loss=5.7630 val_loss=6.0605 val_next_word_accuracy=16.99%
+Epoch 6/25 train_loss=5.6414 val_loss=5.9889 val_next_word_accuracy=17.10%
+Epoch 7/25 train_loss=5.5229 val_loss=5.9061 val_next_word_accuracy=18.95%
+Epoch 8/25 train_loss=5.3990 val_loss=5.8300 val_next_word_accuracy=20.01%
+Epoch 9/25 train_loss=5.2710 val_loss=5.7660 val_next_word_accuracy=20.60%
+Epoch 10/25 train_loss=5.1469 val_loss=5.7005 val_next_word_accuracy=21.89%
+Epoch 11/25 train_loss=5.0267 val_loss=5.6538 val_next_word_accuracy=22.78%
+Epoch 12/25 train_loss=4.9137 val_loss=5.6080 val_next_word_accuracy=23.44%
+Epoch 13/25 train_loss=4.8055 val_loss=5.5760 val_next_word_accuracy=23.92%
+Epoch 14/25 train_loss=4.6997 val_loss=5.5445 val_next_word_accuracy=24.36%
+Epoch 15/25 train_loss=4.6008 val_loss=5.5178 val_next_word_accuracy=24.73%
+Epoch 16/25 train_loss=4.5020 val_loss=5.4958 val_next_word_accuracy=25.03%
+Epoch 17/25 train_loss=4.4071 val_loss=5.4715 val_next_word_accuracy=25.62%
+Epoch 18/25 train_loss=4.3162 val_loss=5.4545 val_next_word_accuracy=25.54%
+Epoch 19/25 train_loss=4.2248 val_loss=5.4379 val_next_word_accuracy=26.10%
+Epoch 20/25 train_loss=4.1382 val_loss=5.4225 val_next_word_accuracy=26.13%
+Epoch 21/25 train_loss=4.0509 val_loss=5.4131 val_next_word_accuracy=26.54%
+Epoch 22/25 train_loss=3.9665 val_loss=5.4079 val_next_word_accuracy=26.50%
+Epoch 23/25 train_loss=3.8840 val_loss=5.4013 val_next_word_accuracy=26.72%
+Epoch 24/25 train_loss=3.8043 val_loss=5.3951 val_next_word_accuracy=26.83%
+Epoch 25/25 train_loss=3.7256 val_loss=5.3965 val_next_word_accuracy=27.17%
+Restored epoch 24 with validation loss 5.3951.
+'what did the' | seed 42 | what did the one say to the other? he was a little table.
+'what did the' | seed 43 | what did the most say to the other? the salad dressing.
+'what did the' | seed 44 | what did the most say to the other? a pool table.
+'why did the' | seed 42 | why did the chicken cross the road? because he was a little boogie.
+'why did the' | seed 43 | why did the chicken cross the road? because he was a lot of them.
+'why did the' | seed 44 | why did the chicken cross the road? because it was the salad dressing.
+'i told my' | seed 42 | i told my slaves about the other day.
+'i told my' | seed 43 | i told my 9. but you know it was a bar.
+'i told my' | seed 44 | i told my 9. i was a little boogie.
+
+Prompt:    i'm very keen
+Original:  I'm very keen I could tell he was bald at the drop of a hat.
+Generated: i'm very keen a little joke about the bartender.

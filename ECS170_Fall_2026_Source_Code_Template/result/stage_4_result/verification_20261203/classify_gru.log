@@ -1,0 +1,16 @@
+Starting training on cuda...
+Loaded 25000 training and 25000 test reviews.
+Vocabulary size: 30000; sequence length: 300.
+GloVe matched 28,133 of 29,998 vocabulary words.
+Epoch 1/5: train_loss=0.4543, val_loss=0.3773, val_accuracy=0.8432
+Epoch 2/5: train_loss=0.2810, val_loss=0.3347, val_accuracy=0.8676
+Epoch 3/5: train_loss=0.2076, val_loss=0.3074, val_accuracy=0.8836
+Epoch 4/5: train_loss=0.1473, val_loss=0.3264, val_accuracy=0.8828
+Epoch 5/5: train_loss=0.0951, val_loss=0.4012, val_accuracy=0.8796
+Test accuracy: 0.8627
+saving results...
+=== Evaluating Performance ===
+Accuracy:  0.8627
+Precision: 0.8632
+Recall:    0.8627
+F1 Score:  0.8627
