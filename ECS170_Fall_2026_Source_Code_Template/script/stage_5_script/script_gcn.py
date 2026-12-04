@@ -25,6 +25,9 @@ def save_run(output, name, result, model, config, input_size):
         'selected_epoch': result['selected_epoch'], 'stopped_epoch': result['stopped_epoch'],
         'validation_loss': result['validation_loss'],
         'validation_accuracy': result['validation_accuracy'],
+        'validation_balanced_accuracy': result['validation_balanced_accuracy'],
+        'validation_balanced_loss': result['validation_balanced_loss'],
+        'validation_class_counts': result['validation_class_counts'],
     }, indent=2))
     torch.save({
         'state_dict': {key: value.cpu() for key, value in model.state_dict().items()},
@@ -39,6 +42,8 @@ def save_run(output, name, result, model, config, input_size):
     axes[0].set(xlabel='Epoch', ylabel='Cross-entropy + first-layer L2')
     axes[0].legend()
     axes[1].plot(epochs, result['history']['validation_accuracy'])
+    axes[1].plot(epochs, result['history']['validation_balanced_accuracy'], label='Class-balanced')
+    axes[1].legend(['Overall', 'Class-balanced'])
     axes[1].set(xlabel='Epoch', ylabel='Validation accuracy')
     figure.tight_layout()
     figure.savefig(output / f'{name}_curves.png')
@@ -54,6 +59,7 @@ def main():
     parser.add_argument('--dropout', type=float, default=0.5)
     parser.add_argument('--weight-decay', type=float, default=5e-4)
     parser.add_argument('--patience', type=int, default=10)
+    parser.add_argument('--selection-metric', choices=['loss', 'balanced_loss', 'balanced_accuracy'], default='loss')
     parser.add_argument('--validation-size', type=int, default=500)
     parser.add_argument('--seed', type=int, default=42)
     parser.add_argument('--seeds', nargs='+', type=int)
@@ -85,7 +91,7 @@ def main():
     output = None
     if not args.check_data:
         output_root = Path(args.output_dir) if args.output_dir else project_root / 'result' / 'stage_5_result'
-        output = output_root / datetime.now().strftime('gcn_v2_%Y%m%d_%H%M%S_%f')
+        output = output_root / datetime.now().strftime('gcn_v3_%Y%m%d_%H%M%S_%f')
         output.mkdir(parents=True)
     summary = {
         'torch_version': torch.__version__, 'config': vars(args),
@@ -112,11 +118,12 @@ def main():
                 num_classes=len(graph['classes']), hidden_size=args.hidden_size,
                 max_epoch=args.epochs, learning_rate=args.learning_rate,
                 dropout=args.dropout, weight_decay=args.weight_decay,
-                device=args.device, patience=args.patience)
+                device=args.device, patience=args.patience, selection_metric=args.selection_metric)
             model.data = data
             print(f'Running {dataset_name}, model seed {seed}, split seed {split_seed} on {args.device}', flush=True)
             result = model.run(validation_only=args.validation_only)
-            metrics = {'validation_accuracy': result['validation_accuracy']}
+            metrics = {'validation_accuracy': result['validation_accuracy'],
+                       'validation_balanced_accuracy': result['validation_balanced_accuracy']}
             if not args.validation_only:
                 true, pred = result['true_y'], result['pred_y']
                 metrics.update({
@@ -132,7 +139,8 @@ def main():
             runs.append({'seed': seed, 'split_seed': split_seed, 'metrics': metrics,
                          'selected_epoch': result['selected_epoch'], 'stopped_epoch': result['stopped_epoch']})
             print(json.dumps(runs[-1], indent=2), flush=True)
-        score_key = 'validation_accuracy' if args.validation_only else 'accuracy'
+        score_key = ('validation_balanced_accuracy' if args.selection_metric != 'loss'
+                     else 'validation_accuracy') if args.validation_only else 'accuracy'
         scores = np.asarray([run['metrics'][score_key] for run in runs])
         standard_error = float(scores.std(ddof=1) / np.sqrt(len(scores))) if len(scores) > 1 else None
         summary['datasets'][dataset_name] = {
